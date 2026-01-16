@@ -8,13 +8,11 @@ from sentry_sdk.integrations.flask import FlaskIntegration
 import aprsd_sentry_plugin
 from aprsd_sentry_plugin.conf import sentry as sentry_conf
 
-
 CONF = cfg.CONF
-LOG = logging.getLogger("APRSD")
+LOG = logging.getLogger('APRSD')
 
 
 class SentryPlugin(plugin.APRSDPluginBase):
-
     enabled = False
 
     def setup(self):
@@ -26,14 +24,14 @@ class SentryPlugin(plugin.APRSDPluginBase):
         # Do some checks here?
         if CONF.aprsd_sentry_plugin.dsn == sentry_conf.DEFAULT_DSN:
             LOG.error(
-                "Using default DSN for Sentry.  "
-                "Please set services.sentry.dsn in config file.",
+                'Using default DSN for Sentry.  '
+                'Please set services.sentry.dsn in config file.',
             )
             self.enabled = False
             return
 
         dsn = CONF.aprsd_sentry_plugin.dsn
-        LOG.info(f"Initializing Sentry to DSN {dsn}")
+        LOG.info(f'Initializing Sentry to DSN {dsn}')
 
         sentry_sdk.init(
             dsn=dsn,
@@ -42,7 +40,7 @@ class SentryPlugin(plugin.APRSDPluginBase):
             # We recommend adjusting this value in production.
             traces_sample_rate=1.0,
             integrations=[FlaskIntegration()],
-            release=f"APRSD_SENTRY@{aprsd_sentry_plugin.__version__}",
+            release=f'APRSD_SENTRY@{aprsd_sentry_plugin.__version__}',
         )
         self.enabled = True
 

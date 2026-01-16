@@ -10,7 +10,7 @@
 # License for the specific language governing permissions and limitations
 # under the License.
 
-import pbr.version
-
-
-__version__ = pbr.version.VersionInfo("aprsd_sentry_plugin").version_string()
+try:
+    from ._version import version as __version__
+except ImportError:
+    __version__ = 'unknown'
