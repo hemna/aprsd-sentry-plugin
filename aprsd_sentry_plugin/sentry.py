@@ -1,7 +1,7 @@
 import logging
 
 import sentry_sdk
-from aprsd import messaging, plugin
+from aprsd import packets, plugin
 from oslo_config import cfg
 from sentry_sdk.integrations.flask import FlaskIntegration
 
@@ -45,7 +45,7 @@ class SentryPlugin(plugin.APRSDPluginBase):
         self.enabled = True
 
     def filter(self, packet):
-        return messaging.NULL_MESSAGE
+        return packets.NULL_MESSAGE
 
     def process(self, packet):
         pass
