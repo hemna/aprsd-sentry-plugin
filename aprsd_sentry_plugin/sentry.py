@@ -1,9 +1,8 @@
 import logging
 
 import sentry_sdk
-from aprsd import messaging, plugin
+from aprsd import plugin
 from oslo_config import cfg
-from sentry_sdk.integrations.flask import FlaskIntegration
 
 import aprsd_sentry_plugin
 from aprsd_sentry_plugin.conf import sentry as sentry_conf
@@ -39,13 +38,12 @@ class SentryPlugin(plugin.APRSDPluginBase):
             # of transactions for performance monitoring.
             # We recommend adjusting this value in production.
             traces_sample_rate=1.0,
-            integrations=[FlaskIntegration()],
             release=f'APRSD_SENTRY@{aprsd_sentry_plugin.__version__}',
         )
         self.enabled = True
 
     def filter(self, packet):
-        return messaging.NULL_MESSAGE
+        return None
 
     def process(self, packet):
         pass

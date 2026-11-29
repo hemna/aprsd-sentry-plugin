@@ -2,20 +2,19 @@
 
 """Tests for `aprsd_sentry_plugin` package."""
 
-import pytest
+
+def test_module_imports():
+    """The plugin module must import against the installed aprsd API."""
+    import aprsd_sentry_plugin.sentry  # noqa: F401
 
 
-@pytest.fixture
-def response():
-    """Sample pytest fixture.
+def test_filter_does_not_claim_the_packet():
+    """filter() must return None.
 
-    See more at: http://doc.pytest.org/en/latest/fixture.html
+    aprsd treats any non-None return from a plugin's filter() as "handled"
+    (PluginManager.run), and that suppresses the "Unknown command!" reply
+    for messages addressed to the station.
     """
-    # import requests
-    # return requests.get('https://github.com/audreyr/cookiecutter-pypackage')
+    from aprsd_sentry_plugin.sentry import SentryPlugin
 
-
-def test_content(response):
-    """Sample pytest test function with the pytest fixture as an argument."""
-    # from bs4 import BeautifulSoup
-    # assert 'GitHub' in BeautifulSoup(response.content).title.string
+    assert SentryPlugin.filter(None, packet=None) is None
